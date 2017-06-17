@@ -7,4 +7,4 @@ Reviews and suggestions would be appreciated.
 
 ## Content
 
-- Configuration
+- [Configuration](https://github.com/jimsch/CoAP-CSharp/wiki/Configuration)
