@@ -6,6 +6,10 @@ Accept - Return the first Accept option if one exists.  Set adds the value as an
 
 AckTimeout - Time in milliseconds after which the message times out.  A value of 0 indicates that the configuration value will be used.  A negative value never times out.
 
+Block1 - Set/Get the Block1 option
+
+Block2 - Set/Get the Block2 option
+
 Bytes - A serialized version of the message if it has been serialized out.  Otherwise returns null.
 
 Code - The message code for the message.
@@ -54,11 +58,23 @@ MaxAge - Get/Set the Max-Age option of the message.  If a Max-Age option does no
 
 MaxRetransmit - The number of times a message should be retransmitted if it is not acknowledged.  A negative value means that no retransmissions are done.  A value of zero uses the default value from the configuration.
 
+Observe - Get/Set the Observe option value
+
+Oscoap - Get/Set the OSCOAP option value.
+
 Payload - The payload value for the message as a byte array
 
 PayloadSize - return the size of the payload
 
 PayoadString - The payload value as a UTF8 text string.
+
+ProxyURL - Get/Set the ProxyURL option on the message.
+
+ProxySchema - Get/Set the Proxy-Schema option on the message
+
+Size1 - Gets/Sets the Size1 option value
+
+Size2 - Gets/Sets the Size2 option value
 
 Source - endpoint for the message source
 
@@ -104,6 +120,10 @@ AddLocationPath - Add a LocationPath option to the message
 
 AddLocationQuery - Add a Location-Query option to the message
 
+AddOption - Add an option to the message.
+
+AddOptions - Given an enumeration of options, add all of them to the message.
+
 AddUriPath - Add additional URI path option to the message.
 
 AddUriQuery - Add one URI query option to the message
@@ -124,6 +144,12 @@ ClearUriPath - Remove all UriPath options from the message
 
 ClearUriQuery - Remove all UriQuery options from the message
 
+GetFirstOption - Return the first option that matches the given option type.
+
+GetOptions - Return an enumeration of all options of the given type.
+
+HasOption - Check to see if an option of the given type exists on the message.
+
 IsIfMatch - Given an ETag, return true if it is in the list of ETag values associated with an IfMatch option in the message.  If there are no IfMatch options then return true.
 
 RemoveIfMatch - Remove an If-Match option from the message if it is present.
@@ -132,8 +158,18 @@ RemoveLocationPath - Remove a Location-Path option from the message if it is pre
 
 RemoveLocationQuery - Remove a Location-Query option from the message if it is present.
 
+RemoveOptions - Remove all options of a given type from the message
+
 RemoveUriPath - Remove a specified UriPath element if present
 
 RemoveUriQuery - Remove a specified Uri Query element if present
+
+SetBlock1 - Create a Block1 option and add it to the message
+
+SetBlock2 - Create a Block2 option and add it to the message
+
+SetOption - Set the option on the message after removing all other options of that option type.
+
+SetOptions - Given an enumeration of options - Remove every option that matches the an option type in the enumeration, then add all of the options to the message.
 
 SetPayload - Set the payload of the message.
