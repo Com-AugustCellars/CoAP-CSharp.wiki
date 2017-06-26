@@ -6,6 +6,10 @@ The CoapClient class provides for a simple to use object which can be used by cl
 
 **Uri**: The URI to connect to
 
+**UriPath**: Relative path to the Uri to be added when the message is processed.  Added in version 1.6
+
+**UriQuery**: Query to add to the Uri when the message is processed.  Added in version 1.6
+
 **EndPoint**: The endpoint to use.  If no endpoint has been given, then the default UDP endpoint will be used.
 
 **Timeout**: How long to wait before returning for synchronous API functions.  The default value is infinity.  If there is any possibility that a response might not be returned, it is highly recommended that this value be changed.
@@ -15,6 +19,8 @@ The CoapClient class provides for a simple to use object which can be used by cl
 **Respond**: List of functions to call when a response arrives.
 
 **Error**: List of functions to call when an error occurs processing the request.  Given the task based structure of the system users should not expect that all errors are going to generate these events.
+
+**Oscoap**: The OSCOAP context to use to encrypt the messages sent.  Added in version 1.6
 
 ## Functions
 
@@ -71,7 +77,7 @@ UseLateNegotiation - Don't include an option when sending a request that will se
     
     foreach (var node in items) {
         if (!node.Attributes.Contains("ct") && node.Attributes.GetContentTypes()[0] != 0) continue;
-        client.Uri = new Uri($"coap://example.com/{node.Uri}");
+        client.UriPath = node.Uri;
         Response response = client.Get();
 
         Console.WriteLine("  Payload = " + response.PayloadString);
