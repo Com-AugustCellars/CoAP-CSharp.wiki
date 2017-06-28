@@ -4,7 +4,6 @@
 * [Ikea Tredfri](https://github.com/jimsch/CoAP-CSharp/wiki/Ikea-Tradfri-Example)
 
 [Classes](https://github.com/jimsch/CoAP-CSharp/wiki/Classes)
-
 * [CoapClient](https://github.com/jimsch/CoAP-CSharp/wiki/CoapClient)
 * [Message](https://github.com/jimsch/CoAP-CSharp/wiki/Message)
 * [Response](https://github.com/jimsch/CoAP-CSharp/wiki/Response)
