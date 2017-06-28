@@ -1,10 +1,10 @@
-This type corresponds to a response from a CoAP server.  This class inherits from the Message class.
+This type corresponds to a response from a CoAP server.  This class inherits from the [Message](Message.html) class.
 
 ## Properties
 
-Last - Is this the last message in a response?
+Last - Is this the last message in a response?  This is of significance for observe responses.
 
-ResponseText - Return the payload as a string.
+ResponseText - Return the payload as a string.  This is an alias for PayloadString.
 
 RTT - Round Trip time of the response
 
