@@ -1,4 +1,4 @@
-This type corresponds to a response from a CoAP server.  This class inherits from the [Message](Message.html) class.
+This type corresponds to a response from a CoAP server.  This class inherits from the [Message](../Message) class.
 
 ## Properties
 
