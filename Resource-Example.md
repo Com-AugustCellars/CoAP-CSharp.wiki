@@ -1,0 +1,52 @@
+### Resource Example
+
+When writing a server, the core part of the project is to write the resource handlers.  Most of the rest of the code is provided by this library.  This example will go through all of the core parts of creating a resource object and adding it to a server.
+
+## Create the resource
+
+A resource needs to derive from the [IResource interface](IResource) to be used in the system.  However, deriving it from [Resource](Resource) class means that a lot of processing will be taken care of for you.
+
+        class TimeResource : Resource {
+
+When a resource is created, the name of the resource is required by the default Resource constructor.  The resource is visible, so it provides some attributes to publish as part of the Discovery information.  Specifically, we are going to add
+* A title for display by the client
+* A resource type for searchability
+* A content type - this is the content type(s) that are expected to be returned.
+
+The resource is marked as being an observable resource.
+
+The resource is marked as requiring security.  The text returned is derived from the work in the IETF ACE working group that is currently under development.
+
+
+        public TimeResource(String name)
+            : base(name)
+        {
+            Attributes.Title = "GET the current time";
+            Attributes.AddResourceType("CurrentTime");
+            Attributes.AddContentType(0);
+
+            Observable = true;
+
+            RequireSecurity = true;
+            RequireSecurityErrorText = "{ \"as_server\":\"coaps://example.com:5689/token\" }";
+
+            _timer = new Timer(Timed, null, 0, 2000*30*30);
+        }
+
+## Handle Methods
+
+If deriving from the Resource class, then any method which is not overridden will automatically return a method not allowed (4.05).
+
+# Get Method
+
+This method is called when a Method.Get is in a response.
+
+Since the resource was marked as being observable in the constructor, the CoAP stack in the server will automatically deal with the fact that a request is or is not tagged as an observe request and create the observe relationship and place it on the resource.  ////QUESTION/// how do I cancel this.
+
+For simple responses, using the Respond method on the exchange item is the easiest way to deal with things.
+
+        protected override void DoGet(CoapExchange exchange)
+        {
+            exchange.Respond(StatusCode.Content, _now.ToString());
+        }
+
