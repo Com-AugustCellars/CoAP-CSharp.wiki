@@ -6,5 +6,5 @@
 
 # Server Side Examples
 
-[Resource](Resource_Example)
+[Resource](Resource-Example)
 
