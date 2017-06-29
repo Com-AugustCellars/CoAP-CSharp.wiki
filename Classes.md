@@ -5,4 +5,5 @@
 * [DTLSEndPoint](DTLSEndPoint)
 * [Message](Message)
 * [Request](Request)
+* [Resource](Resource)
 * [Response](Response)
