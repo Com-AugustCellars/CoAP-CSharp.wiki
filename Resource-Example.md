@@ -47,6 +47,7 @@ For simple responses, using the Respond method on the exchange item is the easie
 
         protected override void DoGet(CoapExchange exchange)
         {
+            exchange.MaxAge = 30*30;  // Number of seconds it is live
             exchange.Respond(StatusCode.Content, _now.ToString());
         }
 
@@ -114,7 +115,8 @@ The following represents a more complicated version of a DoGet function that cre
                     break;
             }
 
-            response.
+            response.MaxAge = 30*30;  // Number of seconds it is live
+
             exchange.Respond(response);
         }
 
