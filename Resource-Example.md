@@ -1,4 +1,4 @@
-### Resource Example
+# Resource Example
 
 When writing a server, the core part of the project is to write the resource handlers.  Most of the rest of the code is provided by this library.  This example will go through all of the core parts of creating a resource object and adding it to a server.
 
@@ -37,7 +37,7 @@ The resource is marked as requiring security.  The text returned is derived from
 
 If deriving from the Resource class, then any method which is not overridden will automatically return a method not allowed (4.05).
 
-# Get Method
+### Simple Get Method
 
 This method is called when a Method.Get is in a response.
 
@@ -48,5 +48,73 @@ For simple responses, using the Respond method on the exchange item is the easie
         protected override void DoGet(CoapExchange exchange)
         {
             exchange.Respond(StatusCode.Content, _now.ToString());
+        }
+
+### Complicated Get Method
+
+The following represents a more complicated version of a DoGet function that creates a [Response](Response) on its own rather than use the [Exchange](Exchange) class to create one.
+
+* The function looks at the accept options looking for one that it can create and returns and error if it cannot find one.
+
+* It will return the content either encoded in CBOR or as text.
+
+* It will look for a 'format' query parameter which contains a format string for the time and use it if it exists.
+
+        protected override void DoGet(CoapExchange exchange)
+        {
+            Request request = exchange.Request;
+
+            IEnumerable<Option> options =  request.GetOptions(OptionType.Accept);
+            int useAccept = MediaType.Undefined;
+            bool acceptFound = false;
+
+            foreach (var acccept in options) {
+                switch (acccept.IntValue) {
+                case MediaType.TextPlain:
+                case MediaType.ApplicationCbor:
+                    useAccept = acccept.IntValue;
+                    break;
+
+                default:
+                    acceptFound = true;
+                    break;
+                    
+                }
+
+                if (useAccept != MediaType.Undefined) break;
+            }
+
+            if (useAccept == MediaType.Undefined) {
+                if (acceptFound) {
+                    exchange.Respond(StatusCode.UnsupportedMediaType);
+                    return;
+                }
+                useAccept = MediaType.TextPlain;
+            }
+
+            Response response = Response.CreateResponse(request, StatusCode.Content);
+
+            switch (useAccept) {
+                case MediaType.TextPlain:
+                    string x = request.GetParameter("format");
+                    if (String.IsNullOrEmpty(x)) {
+                        response.PayloadString = _now.ToShortTimeString();
+
+                    }
+                    else {
+                        response.PayloadString = _now.ToString(x);
+                    }
+                    request.ContentType = useAccept;
+                    break;
+
+                case MediaType.ApplicationCbor:
+                    CBORObject obj = CBORObject.FromObject(_now);
+                    request.Payload = obj.EncodeToBytes();
+                    request.ContentType = useAccept;
+                    break;
+            }
+
+            response.
+            exchange.Respond(response);
         }
 
