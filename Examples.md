@@ -1,6 +1,6 @@
 # Client Side Examples
 
-[Ikea Example](Ikea Example)
+[Ikea Example](Ikea-Tradfri-Example)
 
 
 
