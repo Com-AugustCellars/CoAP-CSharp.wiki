@@ -1,9 +1,10 @@
 [Home](https://github.com/jimsch/CoAP-CSharp/wiki)
 
-[Examples](https://github.com/jimsch/CoAP-CSharp/wiki/Examples)
-* [Ikea Tredfri](https://github.com/jimsch/CoAP-CSharp/wiki/Ikea-Tradfri-Example)
+[Examples](Examples)
+* [Ikea Tredfri](Ikea-Tradfri-Example)
+* [Observe Example](Observe-Example)
 
-[Classes](https://github.com/jimsch/CoAP-CSharp/wiki/Classes)
+[Classes](Classes)
 * [CoapClient](CoapClient)
 * [Message](Message)
 * [Request](Request)
