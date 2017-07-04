@@ -2,7 +2,7 @@ CoAP has the concept of allowing for a client to observe a resource on a server 
 
 There are several different ways that the library can be used to setup an observe relationship with a server.
 
-## Using the [CoapClient](CoapClient) class
+# Using the [CoapClient](CoapClient) class
 
 The CoapClient class provides a set of functions that can be used to initiate an observe relationship.  Using this class provides some additionally functionality such as filtering the notification stream for duplicate events.
 
@@ -26,7 +26,7 @@ One can also directly hit the context object as well by using
 
     coap.Observe( r => { contextObject.ObserveNotify(r); });
 
-## Use of the Request class
+# Use of the Request class
 
 If you want to have more complete control over processing, one can use the [Response](Response) class directly to do observation of resources.
 
@@ -47,6 +47,12 @@ Again, one can use a delegate for the response method to include context if desi
             contextObject.ObserveNotify(response);
         }
     }
+
+# Freshness
+
+The library will do automatic re-connection if a sufficient amount of time has passed since the last notification message was received.  The amount of time is controlled by the Max-Age option that the server returns.  If there is no option then it will be defaulted to 60 seconds.  However, a well behaved server will generally specify a value.  For example, my IKEA Trådfr sends a value of 604800 seconds (or 168 hours).
+
+When using a request, the reconnect behavior can be turned off with the ObserveReconnect property on the request.
 
 
 # NOTES
