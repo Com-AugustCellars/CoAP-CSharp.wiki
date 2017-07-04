@@ -1,4 +1,4 @@
-Lots of people are looking to talk to the Ikea Tradfri systems.  Some of the major concepts needed to do this are covered here.  This is not a full fledged example of code to do anything useful.
+Lots of people are looking to talk to the IKEA Trådfr systems.  Some of the major concepts needed to do this are covered here.  This is not a full fledged example of code to do anything useful.
 
 The first step is to setup all of the DTLS information needed to talk to the base station.
 
