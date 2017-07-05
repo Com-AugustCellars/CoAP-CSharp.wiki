@@ -3,6 +3,7 @@
 * [CoapClient](CoapClient)
 * [CoAPEndPoint](CoAPEndPoint)
 * [CoapExchange](CoAPExchange)
+* [DTLSClientEndPoint](DTLSClientEndPoint)
 * [DTLSEndPoint](DTLSEndPoint)
 * [Message](Message)
 * [Request](Request)
