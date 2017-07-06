@@ -15,7 +15,7 @@ The following are named parameters that can be used by constructors.
 
 **EndPoints**: Get an enumeration of the endpoints.
 
-**MessageDeliverer**: Get/Set the message delivery interface.
+**MessageDeliverer**: Get/Set the message delivery interface.  This class deals with the delivering requests to the resource.
 
 ## Methods
 
