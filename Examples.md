@@ -8,5 +8,6 @@
 
 # Server Side Examples
 
+* [Server](Server-Example)
 * [Resource](Resource-Example)
 
