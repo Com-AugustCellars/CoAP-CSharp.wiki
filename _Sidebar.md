@@ -1,7 +1,7 @@
 [Home](https://github.com/jimsch/CoAP-CSharp/wiki)
 
 [Examples](Examples)
-* [IKEA Trådfri](Ikea-Tradfri-Example)
+* [IKEA Trådfri](IKEA-Trådfr-Example)
 * [Observe Example](Observe-Example)
 
 [Classes](Classes)
