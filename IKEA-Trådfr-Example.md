@@ -26,9 +26,9 @@ Step #3 - Find out what resources are on the server
         Console.WriteLine($"Resource = {resource}");
     }
 
-Step #4 - Retrieve the current state of a bulb
+Step #4 - Retrieve the current state of a bulb.  UriPath is relative to the URI currently set for client.
 
-    client.Uri = new Uri("coaps://ikea.device/15001/65537");
+    client.UriPath = "15001/65537";
     Response response = client.Get();
     Console.WriteLine($"The bulb 15001 is in state {response.PayloadString()}");
     
