@@ -1,6 +1,6 @@
 # Client Side Examples
 
-* [Ikea Example](Ikea-Tradfri-Example)
+* [Ikea Example](IKEA-Trådfr-Example)
 
 * [Observe Example](Observe-Example)
 
