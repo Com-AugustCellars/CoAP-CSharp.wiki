@@ -4,6 +4,8 @@
 
 * [Observe Example](Observe-Example)
 
+* [Logging Example](Logging-Example)
+
 
 
 # Server Side Examples
