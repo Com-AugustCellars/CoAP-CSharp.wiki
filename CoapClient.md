@@ -20,7 +20,7 @@ The CoapClient class provides for a simple to use object which can be used by cl
 
 **Error**: List of functions to call when an error occurs processing the request.  Given the task based structure of the system users should not expect that all errors are going to generate these events.
 
-**Oscoap**: The OSCOAP context to use to encrypt the messages sent.  Added in version 1.6
+**OscoapContext**: The OSCOAP context to use to encrypt the messages sent.  Added in version 1.8
 
 ## Functions
 
